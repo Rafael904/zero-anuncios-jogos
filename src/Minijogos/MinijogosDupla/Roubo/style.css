@@ -1,0 +1,260 @@
+/* ---------- Contêiner ---------- */
+.rb-container {
+  --rb-hud: 46px; /* altura do placar */
+  --rb-folga: 22px; /* respiros verticais (padding + espaços) */
+  --rb-col: clamp(112px, 20vw, 200px); /* coluna de controles (celular deitado) */
+  --rb-alt: 100vh; /* altura disponível; o host pode sobrescrever */
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6px max(6px, env(safe-area-inset-right)) 6px max(6px, env(safe-area-inset-left));
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none; /* sem rolagem/zoom por gesto durante a partida */
+  overscroll-behavior: none;
+}
+
+@supports (height: 100dvh) {
+  .rb-container { --rb-alt: 100dvh; }
+}
+
+.rb-container *, .rb-container *::before, .rb-container *::after { box-sizing: border-box; }
+
+/* ---------- Palco: [controles esq] [campo] [controles dir] ---------- */
+.rb-palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "centro";
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+}
+
+.rb-com-pads .rb-palco {
+  grid-template-columns: var(--rb-esq, 0px) minmax(0, 1fr) var(--rb-dir, 0px);
+  grid-template-areas: "esq centro dir";
+}
+
+.rb-centro {
+  grid-area: centro;
+  width: min(100%, calc((var(--rb-alt) - var(--rb-hud) - var(--rb-folga)) * 1000 / 707));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rb-lado { display: none; min-width: 0; }
+.rb-com-pads .rb-lado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.rb-lado-esq { grid-area: esq; }
+.rb-lado-dir { grid-area: dir; }
+
+/* ---------- Placar ---------- */
+.rb-placar {
+  height: var(--rb-hud);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 12px;
+  padding: 0 10px;
+  font-weight: 700;
+  font-size: clamp(12px, 3.2vw, 22px);
+}
+
+.rb-placar-meio {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.rb-time { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.rb-time span { font-size: 1.5em; min-width: 1.1em; text-align: center; color: #fff; }
+.rb-time-a { color: #6fa3ff; }
+.rb-time-b { color: #ff7b7b; }
+
+.rb-tempo {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rb-icone {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+.rb-icone[aria-pressed="true"] { background: rgba(34, 197, 94, 0.55); }
+
+/* ---------- Campo ---------- */
+.rb-campo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 707;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1e7a34;
+  container-type: inline-size;
+}
+
+.rb-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ---------- Telas por cima do campo ---------- */
+.rb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1.2vw, 12px);
+  text-align: center;
+  padding: 6px;
+  overflow: hidden;
+  font-size: clamp(10px, 2.3vw, 18px);
+  font-size: clamp(10px, 2.3cqw, 18px);
+}
+
+.rb-overlay h1, .rb-overlay h2, .rb-overlay p, .rb-overlay ul { margin: 0; }
+.rb-overlay h2 { font-size: clamp(16px, 5vw, 34px); font-size: clamp(16px, 5cqw, 34px); }
+
+.rb-overlay ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rb-overlay ul.rb-lista-2col {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 16px;
+  text-align: left;
+}
+
+.rb-bots-info { opacity: 0.8; font-size: 0.9em; }
+
+.rb-overlay-gol { background: rgba(0, 0, 0, 0.45); pointer-events: none; }
+.rb-overlay-gol h1 {
+  font-size: clamp(32px, 12vw, 90px);
+  font-size: clamp(32px, 12cqw, 90px);
+  color: #ffe14d;
+  text-shadow: 0 4px 0 #000;
+  animation: rb-pulo 0.5s ease-in-out infinite alternate;
+}
+
+.rb-resultado {
+  font-size: clamp(24px, 8vw, 56px);
+  font-size: clamp(24px, 8cqw, 56px);
+  font-weight: 800;
+}
+
+@keyframes rb-pulo {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-overlay-gol h1 { animation: none; }
+}
+
+.rb-botoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+.rb-btn {
+  background: #22c55e;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: clamp(5px, 1.6vw, 12px) clamp(14px, 5vw, 32px);
+  font-size: clamp(13px, 3vw, 22px);
+  font-size: clamp(13px, 2.8cqw, 22px);
+  font-weight: 700;
+  cursor: pointer;
+}
+.rb-btn:hover { background: #16a34a; }
+.rb-btn-sec { background: #475569; }
+.rb-btn-sec:hover { background: #334155; }
+
+/* ---------- Controles na tela ---------- */
+.rb-pad {
+  display: grid;
+  grid-template-columns: auto;
+  justify-items: center;
+  align-items: center;
+  gap: 6px 8px;
+  --joy: clamp(76px, min(17vw, 34vh), 140px);
+  --btn: clamp(62px, min(13vw, 26vh), 110px);
+}
+.rb-pad-rotulo {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.rb-pad-a .rb-pad-rotulo { color: #6fa3ff; }
+.rb-pad-b .rb-pad-rotulo { color: #ff7b7b; }
+
+/* dois controles do mesmo lado: ficam menores e com joystick e botão lado a lado */
+.rb-lado-2 .rb-pad {
+  grid-template-columns: auto auto;
+  --joy: clamp(56px, min(9vw, 19vh), 96px);
+  --btn: clamp(46px, min(7.5vw, 15vh), 76px);
+}
+
+.rb-joy {
+  position: relative;
+  width: var(--joy);
+  height: var(--joy);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  touch-action: none;
+}
+
+.rb-joy-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+
+/* ---------- Pergunta de quantidade de jogadores (quando o jogo abre sem a lista) ---------- */
+.rb-pergunta { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 8px; text-align: center; }
+.rb-pergunta h2, .rb-pergunta p { margin: 0; }
+.rb-pergunta-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; width: 100%; max-width: 520px; }
+
+.rb-regras { max-width: 92%; line-height: 1.25; opacity: 0.92; }
+.rb-campo-wrap { background: #3b3d42; }

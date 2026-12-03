@@ -1,0 +1,320 @@
+/* =====================================================================
+   PEGA MOEDA — estilos
+   Todas as classes começam com "pm-" para não conflitar com o resto do projeto.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.pm {
+  --bg: #13132b;
+  --painel: #1e1e3f;
+  --borda: #34346b;
+  --tinta: #f2f0ff;
+  --suave: #a9a7d1;
+  --ouro: #ffcf33;
+  --sombra: #0a0a1a;
+  --pixel: 'Press Start 2P', ui-monospace, 'Courier New', monospace;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.pm,
+.pm *,
+.pm *::before,
+.pm *::after { box-sizing: border-box; }
+
+/* ---------- Botões ---------- */
+.pm-btn {
+  padding: 14px 10px;
+  font: 12px var(--pixel);
+  color: var(--tinta);
+  background: #2c2c5a;
+  border: 3px solid var(--borda);
+  border-radius: 8px;
+  box-shadow: 0 5px 0 var(--sombra);
+  cursor: pointer;
+  transition: transform 0.06s, box-shadow 0.06s, background 0.15s;
+}
+.pm-btn:hover { background: #38386f; }
+.pm-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sombra); }
+.pm-btn--jogar { color: #06230f; background: #2fd47b; border-color: #8dffc0; }
+.pm-btn--jogar:hover { background: #4be08f; }
+.pm-btn--mini { padding: 8px 10px; font-size: 9px; box-shadow: 0 3px 0 var(--sombra); }
+.pm-btn:focus-visible,
+.pm-link:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.pm-link {
+  background: none;
+  border: 0;
+  padding: 6px;
+  color: var(--suave);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Personagens ---------- */
+.pm-avatar {
+  display: block;
+  flex: none;
+  height: 56px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.pm-avatar--vazio {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  border-radius: 10px;
+  font: 16px var(--pixel);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Tela do jogo ---------- */
+.pm-jogo {
+  --vh: 100vh;
+  --reserva: 200px; /* espaço vertical ocupado por topo + margens (o resto vira tabuleiro) */
+  --lado: min(100%, 1100px, calc((var(--vh) - var(--reserva)) * 1.414));
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+@supports (height: 100dvh) { .pm-jogo { --vh: 100dvh; } }
+
+.pm-hud { width: var(--lado); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.pm-tempo {
+  margin-left: auto;
+  font: 18px var(--pixel);
+  color: var(--ouro);
+  text-shadow: 2px 2px 0 #000;
+}
+.pm-tempo.urgente { color: #ff5b4d; animation: pm-pulsa 0.5s ease-in-out infinite alternate; }
+.pm-placar { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pm-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  column-gap: 8px;
+  padding: 5px 8px;
+  border: 2px solid var(--cor);
+  border-radius: 8px;
+  background: var(--painel);
+  min-width: 0;
+}
+.pm-card .pm-avatar { grid-row: 1 / span 3; height: 50px; }
+.pm-card .pm-avatar--vazio { width: 34px; font-size: 12px; }
+.pm-quem { font: 8px var(--pixel); color: var(--cor); }
+.pm-pontos {
+  display: inline-block;
+  font: 20px var(--pixel);
+  color: var(--ouro);
+  text-shadow: 2px 2px 0 #000;
+  animation: pm-pop 0.3s ease-out;
+}
+.pm-teclas { font-size: 10px; color: var(--suave); }
+
+/* ---------- Tabuleiro (fundo.png + canvas por cima) ---------- */
+.pm-palco {
+  position: relative;
+  width: var(--lado);
+  aspect-ratio: 2000 / 1414;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--borda), 0 10px 0 4px var(--sombra);
+  background-color: #6b4423;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.pm-palco::after { /* sombra nas bordas, dá profundidade ao tabuleiro */
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.pm-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; }
+.pm-contagem {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  font-family: var(--pixel);
+  font-size: clamp(48px, 12vw, 120px);
+  color: var(--ouro);
+  text-shadow: 5px 5px 0 #000;
+  background: rgba(19, 19, 43, 0.45);
+  animation: pm-pop-grande 0.9s ease-out both;
+  pointer-events: none;
+}
+.pm-contagem--ja { background: transparent; animation: pm-ja 0.9s ease-out both; }
+@keyframes pm-pop-grande {
+  from { transform: scale(1.6); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes pm-ja {
+  from { transform: scale(0.6); opacity: 0; }
+  20% { transform: scale(1.15); opacity: 1; }
+  to { transform: scale(1); opacity: 0; }
+}
+@keyframes pm-pop { from { transform: scale(1.6); } to { transform: scale(1); } }
+@keyframes pm-pulsa { to { transform: scale(1.12); } }
+
+/* ---------- Direcional de toque (joystick) ---------- */
+.pm-pads { display: none; width: var(--lado); }
+.pm-pad {
+  position: relative;
+  width: min(100%, 170px);
+  aspect-ratio: 1;
+  justify-self: center;
+  border: 4px solid var(--cor);
+  border-radius: 50%;
+  background: radial-gradient(circle, #2c2c5a 0 40%, #1a1a38 42%);
+  box-shadow: 0 5px 0 var(--sombra);
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.pm-pad__id {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 9px var(--pixel);
+  color: var(--cor);
+  pointer-events: none;
+}
+.pm-pad__bola {
+  position: absolute;
+  top: 31%;
+  left: 31%;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  background: var(--cor);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* ---------- Fim da partida ---------- */
+.pm-fim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(8, 8, 20, 0.82);
+}
+.pm-card-grande {
+  width: min(100%, 460px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 18px;
+  text-align: center;
+  background: var(--painel);
+  border: 3px solid var(--cor);
+  border-radius: 10px;
+  box-shadow: 0 6px 0 var(--sombra);
+}
+.pm-card-grande > .pm-avatar { height: 96px; }
+.pm-titulo { margin: 0; font: 15px/1.5 var(--pixel); color: var(--ouro); text-shadow: 3px 3px 0 #000; }
+.pm-sub { margin: 0; color: var(--suave); }
+.pm-rank { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; text-align: left; }
+.pm-rank li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 2px solid var(--cor);
+  border-radius: 8px;
+  background: #181833;
+  font-size: 14px;
+}
+.pm-rank b { font: 10px var(--pixel); min-width: 2.2em; }
+.pm-rank .pm-avatar { height: 30px; }
+.pm-rank .pm-avatar--vazio { width: 24px; font-size: 11px; border-radius: 6px; }
+.pm-rank small { margin-left: auto; color: var(--suave); }
+.pm-acoes { width: 100%; display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; }
+.pm-acoes .pm-btn { font-size: 11px; }
+
+/* ---------- Telas estreitas ---------- */
+@media (max-width: 480px) {
+  .pm-card { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 5px 4px; row-gap: 2px; }
+  .pm-card .pm-avatar { grid-row: auto; height: 34px; }
+  .pm-card .pm-avatar--vazio { width: 24px; font-size: 10px; }
+  .pm-pontos { font-size: 15px; }
+}
+
+/* ---------- Telas de toque (celular/tablet): mostra o joystick e esconde as dicas de teclado ---------- */
+@media (pointer: coarse) {
+  .pm-jogo { --reserva: 330px; }
+  .pm-hud,
+  .pm-pads { width: min(100%, 720px); }
+  .pm-palco { width: min(var(--lado), 100%); }
+  .pm-pads {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+  }
+  .pm-teclas { display: none; }
+}
+
+/* ---------- Celular deitado: joysticks nas laterais, tabuleiro no meio ---------- */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .pm { justify-content: flex-start; gap: 6px; padding: 6px 10px; }
+  .pm-jogo {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto 1fr 1fr;
+    column-gap: 10px;
+    row-gap: 6px;
+    align-items: center;
+    justify-items: center;
+  }
+  .pm-hud { grid-column: 1 / -1; width: 100%; flex-wrap: nowrap; }
+  .pm-placar { flex: 1 1 auto; }
+  .pm-card .pm-avatar { height: 28px; }
+  .pm-palco {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    width: min(calc((100vh - 120px) * 1.414), 54vw);
+    width: min(calc((100dvh - 120px) * 1.414), 54vw);
+  }
+  .pm-pads { display: contents; }
+  .pm-pad { width: 36vh; width: 36dvh; max-width: 100%; }
+  .pm-pad:nth-child(1) { grid-column: 1; grid-row: 3; }
+  .pm-pad:nth-child(2) { grid-column: 3; grid-row: 3; }
+  .pm-pad:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .pm-pad:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .pm-pads[data-n='1'] .pm-pad { grid-row: 2 / 4; align-self: end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm *,
+  .pm *::before { animation: none !important; transition: none !important; }
+}

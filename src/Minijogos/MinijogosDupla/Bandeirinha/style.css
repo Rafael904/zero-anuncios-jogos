@@ -1,0 +1,260 @@
+/* ---------- Contêiner ---------- */
+.bd-container {
+  --bd-hud: 46px; /* altura do placar */
+  --bd-folga: 22px; /* respiros verticais (padding + espaços) */
+  --bd-col: clamp(112px, 20vw, 200px); /* coluna de controles (celular deitado) */
+  --bd-alt: 100vh; /* altura disponível; o host pode sobrescrever */
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6px max(6px, env(safe-area-inset-right)) 6px max(6px, env(safe-area-inset-left));
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none; /* sem rolagem/zoom por gesto durante a partida */
+  overscroll-behavior: none;
+}
+
+@supports (height: 100dvh) {
+  .bd-container { --bd-alt: 100dvh; }
+}
+
+.bd-container *, .bd-container *::before, .bd-container *::after { box-sizing: border-box; }
+
+/* ---------- Palco: [controles esq] [campo] [controles dir] ---------- */
+.bd-palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "centro";
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+}
+
+.bd-com-pads .bd-palco {
+  grid-template-columns: var(--bd-esq, 0px) minmax(0, 1fr) var(--bd-dir, 0px);
+  grid-template-areas: "esq centro dir";
+}
+
+.bd-centro {
+  grid-area: centro;
+  width: min(100%, calc((var(--bd-alt) - var(--bd-hud) - var(--bd-folga)) * 957 / 667));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bd-lado { display: none; min-width: 0; }
+.bd-com-pads .bd-lado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.bd-lado-esq { grid-area: esq; }
+.bd-lado-dir { grid-area: dir; }
+
+/* ---------- Placar ---------- */
+.bd-placar {
+  height: var(--bd-hud);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 12px;
+  padding: 0 10px;
+  font-weight: 700;
+  font-size: clamp(12px, 3.2vw, 22px);
+}
+
+.bd-placar-meio {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.bd-time { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.bd-time span { font-size: 1.5em; min-width: 1.1em; text-align: center; color: #fff; }
+.bd-time-a { color: #6fa3ff; }
+.bd-time-b { color: #ff7b7b; }
+
+.bd-tempo {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bd-icone {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+.bd-icone[aria-pressed="true"] { background: rgba(34, 197, 94, 0.55); }
+
+/* ---------- Campo ---------- */
+.bd-campo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 957 / 667;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1e7a34;
+  container-type: inline-size;
+}
+
+.bd-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ---------- Telas por cima do campo ---------- */
+.bd-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1.2vw, 12px);
+  text-align: center;
+  padding: 6px;
+  overflow: hidden;
+  font-size: clamp(10px, 2.3vw, 18px);
+  font-size: clamp(10px, 2.3cqw, 18px);
+}
+
+.bd-overlay h1, .bd-overlay h2, .bd-overlay p, .bd-overlay ul { margin: 0; }
+.bd-overlay h2 { font-size: clamp(16px, 5vw, 34px); font-size: clamp(16px, 5cqw, 34px); }
+
+.bd-overlay ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bd-overlay ul.bd-lista-2col {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 16px;
+  text-align: left;
+}
+
+.bd-bots-info { opacity: 0.8; font-size: 0.9em; }
+
+.bd-overlay-gol { background: rgba(0, 0, 0, 0.45); pointer-events: none; }
+.bd-overlay-gol h1 {
+  font-size: clamp(32px, 12vw, 90px);
+  font-size: clamp(32px, 12cqw, 90px);
+  color: #ffe14d;
+  text-shadow: 0 4px 0 #000;
+  animation: bd-pulo 0.5s ease-in-out infinite alternate;
+}
+
+.bd-resultado {
+  font-size: clamp(24px, 8vw, 56px);
+  font-size: clamp(24px, 8cqw, 56px);
+  font-weight: 800;
+}
+
+@keyframes bd-pulo {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bd-overlay-gol h1 { animation: none; }
+}
+
+.bd-botoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+.bd-btn {
+  background: #22c55e;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: clamp(5px, 1.6vw, 12px) clamp(14px, 5vw, 32px);
+  font-size: clamp(13px, 3vw, 22px);
+  font-size: clamp(13px, 2.8cqw, 22px);
+  font-weight: 700;
+  cursor: pointer;
+}
+.bd-btn:hover { background: #16a34a; }
+.bd-btn-sec { background: #475569; }
+.bd-btn-sec:hover { background: #334155; }
+
+/* ---------- Controles na tela ---------- */
+.bd-pad {
+  display: grid;
+  grid-template-columns: auto;
+  justify-items: center;
+  align-items: center;
+  gap: 6px 8px;
+  --joy: clamp(76px, min(17vw, 34vh), 140px);
+  --btn: clamp(62px, min(13vw, 26vh), 110px);
+}
+.bd-pad-rotulo {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.bd-pad-a .bd-pad-rotulo { color: #6fa3ff; }
+.bd-pad-b .bd-pad-rotulo { color: #ff7b7b; }
+
+/* dois controles do mesmo lado: ficam menores e com joystick e botão lado a lado */
+.bd-lado-2 .bd-pad {
+  grid-template-columns: auto auto;
+  --joy: clamp(56px, min(9vw, 19vh), 96px);
+  --btn: clamp(46px, min(7.5vw, 15vh), 76px);
+}
+
+.bd-joy {
+  position: relative;
+  width: var(--joy);
+  height: var(--joy);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  touch-action: none;
+}
+
+.bd-joy-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+
+/* ---------- Pergunta de quantidade de jogadores (quando o jogo abre sem a lista) ---------- */
+.bd-pergunta { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 8px; text-align: center; }
+.bd-pergunta h2, .bd-pergunta p { margin: 0; }
+.bd-pergunta-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; width: 100%; max-width: 520px; }
+
+.bd-regras { max-width: 92%; line-height: 1.25; opacity: 0.92; }
+.bd-campo-wrap { background: #3b3d42; }

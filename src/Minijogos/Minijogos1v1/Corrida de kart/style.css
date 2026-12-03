@@ -1,0 +1,333 @@
+/* =====================================================================
+   CORRIDA DE KART — estilos
+   Todas as classes começam com "ck-" para não conflitar com o resto do projeto.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.ck {
+  --bg: #13132b;
+  --painel: #1e1e3f;
+  --borda: #34346b;
+  --tinta: #f2f0ff;
+  --suave: #a9a7d1;
+  --ouro: #ffcf33;
+  --sombra: #0a0a1a;
+  --pixel: 'Press Start 2P', ui-monospace, 'Courier New', monospace;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.ck,
+.ck *,
+.ck *::before,
+.ck *::after { box-sizing: border-box; }
+
+/* ---------- Botões de menu ---------- */
+.ck-btn-menu {
+  padding: 14px 10px;
+  font: 12px var(--pixel);
+  color: var(--tinta);
+  background: #2c2c5a;
+  border: 3px solid var(--borda);
+  border-radius: 8px;
+  box-shadow: 0 5px 0 var(--sombra);
+  cursor: pointer;
+  transition: transform 0.06s, box-shadow 0.06s, background 0.15s;
+}
+.ck-btn-menu:hover { background: #38386f; }
+.ck-btn-menu:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sombra); }
+.ck-btn-menu--jogar { color: #06230f; background: #2fd47b; border-color: #8dffc0; }
+.ck-btn-menu--jogar:hover { background: #4be08f; }
+.ck-btn-menu--mini { padding: 8px 10px; font-size: 9px; box-shadow: 0 3px 0 var(--sombra); }
+.ck-btn-menu:focus-visible,
+.ck-link:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.ck-link {
+  background: none;
+  border: 0;
+  padding: 6px;
+  color: var(--suave);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Personagens (placar) ---------- */
+.ck-avatar {
+  display: block;
+  flex: none;
+  height: 56px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.ck-avatar--vazio {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  border-radius: 10px;
+  font: 16px var(--pixel);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Tela da corrida ---------- */
+.ck-jogo {
+  --vh: 100vh;
+  --reserva: 230px; /* espaço vertical ocupado por topo, dica e margens (o resto vira pista) */
+  --lado: min(100%, 1100px, calc((var(--vh) - var(--reserva)) * 1.414));
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+@supports (height: 100dvh) { .ck-jogo { --vh: 100dvh; } }
+
+.ck-hud { width: var(--lado); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ck-tempo { margin-left: auto; font: 16px var(--pixel); color: var(--ouro); text-shadow: 2px 2px 0 #000; }
+.ck-placar { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ck-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto auto;
+  align-items: center;
+  column-gap: 8px;
+  padding: 5px 8px;
+  border: 2px solid var(--cor);
+  border-radius: 8px;
+  background: var(--painel);
+  min-width: 0;
+}
+.ck-card .ck-avatar { grid-row: 1 / span 4; height: 50px; }
+.ck-card .ck-avatar--vazio { width: 34px; font-size: 12px; }
+.ck-quem { font: 8px var(--pixel); color: var(--cor); }
+.ck-pos { font: 18px var(--pixel); color: var(--ouro); text-shadow: 2px 2px 0 #000; }
+.ck-volta { font-size: 11px; color: var(--tinta); white-space: nowrap; }
+.ck-teclas { font-size: 10px; color: var(--suave); }
+
+/* ---------- Pista (pista.png + canvas por cima) ---------- */
+.ck-palco {
+  position: relative;
+  width: var(--lado);
+  aspect-ratio: 2000 / 1414;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--borda), 0 10px 0 4px var(--sombra);
+  background-color: #22a54a;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.ck-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ck-contagem {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  font-family: var(--pixel);
+  font-size: clamp(40px, 11vw, 110px);
+  color: var(--ouro);
+  text-shadow: 5px 5px 0 #000;
+  background: rgba(19, 19, 43, 0.4);
+  animation: ck-pop 0.9s ease-out both;
+  pointer-events: none;
+}
+.ck-contagem--ja { background: transparent; animation: ck-ja 1.2s ease-out both; }
+@keyframes ck-pop {
+  from { transform: scale(1.6); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes ck-ja {
+  from { transform: scale(0.6); opacity: 0; }
+  20% { transform: scale(1.15); opacity: 1; }
+  to { transform: scale(1); opacity: 0; }
+}
+.ck-dica { width: var(--lado); margin: 0; font-size: 12px; line-height: 1.4; color: var(--suave); text-align: center; }
+
+/* ---------- Controles de toque ---------- */
+.ck-pads { display: none; width: var(--lado); }
+.ck-ctl {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 10px 6px 6px;
+  border: 2px solid var(--cor);
+  border-radius: 12px;
+  background: rgba(30, 30, 63, 0.7);
+}
+.ck-ctl__id {
+  position: absolute;
+  top: -9px;
+  left: 10px;
+  padding: 0 6px;
+  font: 8px/1.4 var(--pixel);
+  color: var(--cor);
+  background: var(--bg);
+}
+.ck-ctl__mov,
+.ck-ctl__acao { display: flex; gap: 6px; }
+
+.ck-btn {
+  position: relative;
+  flex: 1;
+  height: 52px;
+  padding: 0;
+  border: 3px solid var(--borda);
+  border-radius: 10px;
+  background: #2c2c5a;
+  box-shadow: 0 4px 0 var(--sombra);
+  touch-action: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+.ck-btn::before {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  background: var(--suave);
+  pointer-events: none;
+}
+.ck-btn.on { background: var(--cor); border-color: #fff; transform: translateY(3px); box-shadow: 0 1px 0 var(--sombra); }
+.ck-btn.on::before { background: #fff; }
+.ck-btn--esq::before { clip-path: polygon(100% 8%, 100% 92%, 0 50%); }
+.ck-btn--dir::before { clip-path: polygon(0 8%, 100% 50%, 0 92%); }
+.ck-btn--acel::before { clip-path: polygon(50% 4%, 100% 58%, 82% 78%, 50% 44%, 18% 78%, 0 58%); }
+.ck-btn--freio::before { clip-path: polygon(50% 96%, 100% 42%, 82% 22%, 50% 56%, 18% 22%, 0 42%); }
+.ck-btn--acel { background: #1f4a37; }
+.ck-btn--freio { background: #4a2a2f; }
+
+/* ---------- Fim da corrida ---------- */
+.ck-fim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(8, 8, 20, 0.82);
+}
+.ck-card-grande {
+  width: min(100%, 460px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 18px;
+  text-align: center;
+  background: var(--painel);
+  border: 3px solid var(--cor);
+  border-radius: 10px;
+  box-shadow: 0 6px 0 var(--sombra);
+}
+.ck-card-grande > .ck-avatar { height: 96px; }
+.ck-titulo { margin: 0; font: 15px/1.5 var(--pixel); color: var(--ouro); text-shadow: 3px 3px 0 #000; }
+.ck-sub { margin: 0; color: var(--suave); }
+.ck-rank { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; text-align: left; }
+.ck-rank li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 2px solid var(--cor);
+  border-radius: 8px;
+  background: #181833;
+  font-size: 14px;
+}
+.ck-rank b { font: 10px var(--pixel); min-width: 2.2em; }
+.ck-rank .ck-avatar { height: 30px; }
+.ck-rank .ck-avatar--vazio { width: 24px; font-size: 11px; border-radius: 6px; }
+.ck-rank small { margin-left: auto; color: var(--suave); }
+.ck-acoes { width: 100%; display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; }
+.ck-acoes .ck-btn-menu { font-size: 11px; }
+
+/* ---------- Telas estreitas ---------- */
+@media (max-width: 480px) {
+  .ck-card { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 5px 4px; row-gap: 1px; }
+  .ck-card .ck-avatar { grid-row: auto; height: 32px; }
+  .ck-card .ck-avatar--vazio { width: 24px; font-size: 10px; }
+  .ck-pos { font-size: 13px; }
+  .ck-volta { font-size: 9px; }
+}
+
+/* ---------- Telas de toque (celular/tablet): mostra os botões e esconde dicas de teclado ---------- */
+@media (pointer: coarse) {
+  .ck-jogo { --reserva: 330px; }
+  .ck-hud,
+  .ck-pads { width: min(100%, 720px); }
+  .ck-palco { width: min(var(--lado), 100%); }
+  .ck-pads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ck-teclas,
+  .ck-dica { display: none; }
+  /* 1 jogador: virar à esquerda e à direita de um lado, freio e acelerador do outro, bem grandes */
+  .ck-pads[data-n='1'] { grid-template-columns: 1fr; }
+  .ck-pads[data-n='1'] .ck-ctl {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 12px 10px 8px;
+    background: transparent;
+    border-color: transparent;
+  }
+  .ck-pads[data-n='1'] .ck-ctl__id { display: none; }
+  .ck-pads[data-n='1'] .ck-btn { flex: none; width: 84px; height: 84px; }
+  .ck-pads[data-n='1'] .ck-btn::before { inset: 26%; }
+}
+
+/* ---------- Celular deitado: botões nas laterais, pista no meio ---------- */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .ck { justify-content: flex-start; gap: 6px; padding: 6px 10px; }
+  .ck-jogo {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto 1fr 1fr;
+    column-gap: 10px;
+    row-gap: 6px;
+    align-items: center;
+    justify-items: center;
+  }
+  .ck-hud { grid-column: 1 / -1; width: 100%; flex-wrap: nowrap; }
+  .ck-placar { flex: 1 1 auto; }
+  .ck-card .ck-avatar { height: 28px; }
+  .ck-palco {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    width: min(calc((100vh - 120px) * 1.414), 54vw);
+    width: min(calc((100dvh - 120px) * 1.414), 54vw);
+  }
+  .ck-pads { display: contents; }
+  .ck-ctl { margin-top: 0; width: 100%; max-width: 190px; }
+  .ck-ctl:nth-child(1) { grid-column: 1; grid-row: 3; }
+  .ck-ctl:nth-child(2) { grid-column: 3; grid-row: 3; }
+  .ck-ctl:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .ck-ctl:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .ck-btn { height: 40px; }
+  /* 1 jogador: virar na lateral esquerda e freio/acelerador na direita */
+  .ck-pads[data-n='1'] .ck-ctl { display: contents; }
+  .ck-pads[data-n='1'] .ck-ctl__mov { grid-column: 1; grid-row: 2 / 4; align-self: end; }
+  .ck-pads[data-n='1'] .ck-ctl__acao { grid-column: 3; grid-row: 2 / 4; align-self: end; }
+  .ck-pads[data-n='1'] .ck-btn { width: 76px; height: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ck *,
+  .ck *::before { animation: none !important; transition: none !important; }
+}

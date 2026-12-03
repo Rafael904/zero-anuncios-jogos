@@ -1,0 +1,278 @@
+/* =====================================================================
+   CALCULAR — estilos
+   Todas as classes começam com "ca-" para não conflitar com o resto do projeto.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.ca {
+  --bg: #13132b;
+  --painel: #1e1e3f;
+  --borda: #34346b;
+  --tinta: #f2f0ff;
+  --suave: #a9a7d1;
+  --ouro: #ffcf33;
+  --certo: #2fd47b;
+  --erro: #ff5b4d;
+  --sombra: #0a0a1a;
+  --pixel: 'Press Start 2P', ui-monospace, 'Courier New', monospace;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.ca,
+.ca *,
+.ca *::before,
+.ca *::after { box-sizing: border-box; }
+
+/* ---------- Botões ---------- */
+.ca-btn {
+  padding: 14px 10px;
+  font: 12px var(--pixel);
+  color: var(--tinta);
+  background: #2c2c5a;
+  border: 3px solid var(--borda);
+  border-radius: 8px;
+  box-shadow: 0 5px 0 var(--sombra);
+  cursor: pointer;
+  transition: transform 0.06s, box-shadow 0.06s, background 0.15s;
+}
+.ca-btn:hover { background: #38386f; }
+.ca-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sombra); }
+.ca-btn--jogar { color: #06230f; background: var(--certo); border-color: #8dffc0; }
+.ca-btn--jogar:hover { background: #4be08f; }
+.ca-btn--mini { padding: 8px 10px; font-size: 9px; box-shadow: 0 3px 0 var(--sombra); }
+.ca-btn:focus-visible,
+.ca-op:focus-visible,
+.ca-link:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.ca-link {
+  background: none;
+  border: 0;
+  padding: 6px;
+  color: var(--suave);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Personagens ---------- */
+.ca-avatar {
+  display: block;
+  flex: none;
+  height: 56px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.ca-avatar--vazio {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  border-radius: 10px;
+  font: 16px var(--pixel);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Tela do jogo ---------- */
+.ca-jogo { width: min(100%, 980px); display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+
+.ca-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ca-rodada { margin-left: auto; font: 13px var(--pixel); color: var(--ouro); text-shadow: 2px 2px 0 #000; }
+.ca-placar { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ca-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  column-gap: 8px;
+  padding: 5px 8px;
+  border: 2px solid var(--cor);
+  border-radius: 8px;
+  background: var(--painel);
+  min-width: 0;
+}
+.ca-card .ca-avatar { grid-row: 1 / span 3; height: 50px; }
+.ca-card .ca-avatar--vazio { width: 34px; font-size: 12px; }
+.ca-quem { font: 8px var(--pixel); color: var(--cor); }
+.ca-pontos {
+  display: inline-block;
+  font: 20px var(--pixel);
+  color: var(--ouro);
+  text-shadow: 2px 2px 0 #000;
+  animation: ca-pop 0.3s ease-out;
+}
+.ca-status { min-height: 1.2em; font-size: 11px; color: var(--suave); white-space: nowrap; }
+.ca-status.certo { color: var(--certo); font-weight: 700; }
+.ca-status.errou { color: var(--erro); font-weight: 700; }
+
+/* ---------- A conta ---------- */
+.ca-conta {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 14px;
+  text-align: center;
+  background: var(--painel);
+  border: 3px solid var(--borda);
+  border-radius: 10px;
+  box-shadow: 0 6px 0 var(--sombra);
+}
+.ca-expr { margin: 0; font: clamp(24px, 7vw, 46px) var(--pixel); color: var(--tinta); text-shadow: 3px 3px 0 #000; }
+.ca-interr { color: var(--ouro); }
+.ca-resp { color: var(--certo); animation: ca-pop 0.3s ease-out; display: inline-block; }
+.ca-prepare { margin: 0; font: 14px var(--pixel); color: var(--suave); }
+.ca-numero { margin: 0; font: clamp(40px, 10vw, 80px) var(--pixel); color: var(--ouro); text-shadow: 4px 4px 0 #000; animation: ca-pop 0.9s ease-out both; }
+.ca-barra { width: min(100%, 560px); height: 14px; border: 2px solid var(--borda); border-radius: 8px; background: #101026; overflow: hidden; }
+.ca-barra i { display: block; height: 100%; background: var(--certo); transition: width 0.12s linear; }
+.ca-barra i.urgente { background: var(--erro); }
+.ca-regra { margin: 0; font-size: 13px; color: var(--suave); }
+.ca-regra b { color: var(--ouro); }
+.ca-dica { margin: 0; font-size: 12px; text-align: center; color: var(--suave); }
+
+/* ---------- Painel de respostas de cada humano ---------- */
+.ca-paineis { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.ca-paineis[data-n='1'] { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.ca-painel {
+  padding: 8px;
+  border: 3px solid var(--cor);
+  border-radius: 12px;
+  background: rgba(30, 30, 63, 0.7);
+}
+.ca-painel__topo { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font: 9px var(--pixel); color: var(--cor); }
+.ca-painel__topo .ca-avatar { height: 30px; }
+.ca-painel__topo .ca-avatar--vazio { width: 22px; font-size: 10px; border-radius: 6px; }
+.ca-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.ca-op {
+  position: relative;
+  min-height: 64px;
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--borda);
+  border-radius: 10px;
+  background: #2c2c5a;
+  box-shadow: 0 4px 0 var(--sombra);
+  color: var(--tinta);
+  cursor: pointer;
+  transition: transform 0.06s, box-shadow 0.06s, background 0.15s;
+}
+.ca-op__valor { font: 22px var(--pixel); }
+.ca-op__tecla {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font: 9px var(--pixel);
+  color: var(--suave);
+}
+.ca-op:hover:not(:disabled) { background: #38386f; }
+.ca-op:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--sombra); }
+.ca-op:disabled { cursor: default; opacity: 0.75; }
+.ca-op.escolhida { border-color: #fff; opacity: 1; }
+.ca-op.certa { background: #1f6b46; border-color: var(--certo); opacity: 1; }
+.ca-op.errada { background: #6b2a2f; border-color: var(--erro); opacity: 1; }
+
+@keyframes ca-pop { from { transform: scale(1.5); } to { transform: scale(1); } }
+
+/* ---------- Fim do jogo ---------- */
+.ca-fim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(8, 8, 20, 0.82);
+}
+.ca-card-grande {
+  width: min(100%, 460px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 18px;
+  text-align: center;
+  background: var(--painel);
+  border: 3px solid var(--cor);
+  border-radius: 10px;
+  box-shadow: 0 6px 0 var(--sombra);
+}
+.ca-card-grande > .ca-avatar { height: 96px; }
+.ca-titulo { margin: 0; font: 15px/1.5 var(--pixel); color: var(--ouro); text-shadow: 3px 3px 0 #000; }
+.ca-sub { margin: 0; color: var(--suave); }
+.ca-rank { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; text-align: left; }
+.ca-rank li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 2px solid var(--cor);
+  border-radius: 8px;
+  background: #181833;
+  font-size: 14px;
+}
+.ca-rank b { font: 10px var(--pixel); min-width: 2.2em; }
+.ca-rank .ca-avatar { height: 30px; }
+.ca-rank .ca-avatar--vazio { width: 24px; font-size: 11px; border-radius: 6px; }
+.ca-rank small { margin-left: auto; color: var(--suave); }
+.ca-acoes { width: 100%; display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; }
+.ca-acoes .ca-btn { font-size: 11px; }
+
+/* ---------- Telas estreitas ---------- */
+@media (max-width: 480px) {
+  .ca-card { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 5px 4px; row-gap: 1px; }
+  .ca-card .ca-avatar { grid-row: auto; height: 32px; }
+  .ca-card .ca-avatar--vazio { width: 24px; font-size: 10px; }
+  .ca-pontos { font-size: 15px; }
+  .ca-status { font-size: 9px; }
+  .ca-paineis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ca-paineis[data-n='1'] { grid-template-columns: minmax(0, 1fr); }
+  .ca-op { min-height: 56px; }
+  .ca-op__valor { font-size: 18px; }
+}
+
+/* ---------- Telas de toque: sem dicas de teclado ---------- */
+@media (pointer: coarse) {
+  .ca-op__tecla,
+  .ca-dica { display: none; }
+  .ca-paineis[data-n='1'] .ca-op { min-height: 84px; }
+  .ca-paineis[data-n='1'] .ca-op__valor { font-size: 28px; }
+}
+
+/* ---------- Celular deitado: tudo precisa caber na altura ---------- */
+@media (max-height: 540px) {
+  .ca { justify-content: flex-start; gap: 6px; padding: 6px 10px; }
+  .ca-jogo { gap: 6px; }
+  .ca-card .ca-avatar { height: 28px; }
+  .ca-conta { padding: 8px; gap: 6px; }
+  .ca-expr { font-size: clamp(18px, 5vw, 30px); }
+  .ca-regra { display: none; }
+  .ca-paineis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+  .ca-paineis[data-n='1'] { grid-template-columns: minmax(0, 420px); }
+  .ca-painel { padding: 4px; }
+  .ca-painel__topo { margin-bottom: 4px; }
+  .ca-op,
+  .ca-paineis[data-n='1'] .ca-op { min-height: 40px; }
+  .ca-op__valor,
+  .ca-paineis[data-n='1'] .ca-op__valor { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca *,
+  .ca *::before { animation: none !important; transition: none !important; }
+}
