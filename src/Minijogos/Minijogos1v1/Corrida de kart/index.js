@@ -698,7 +698,7 @@ export default function CorridaKart({ sprites = [], humanos: humanosEscolhidos, 
 
         <div className="ck-pads" data-n={g.humanos}>
           {g.karts.filter((p) => !p.bot).map((p) => (
-            <div key={p.i} className="ck-ctl" style={{ '--cor': PERSONAGENS[p.i].cor }}>
+            <div key={p.i} className={`ck-ctl ck-ctl--spawn-${p.i + 1}`} style={{ '--cor': PERSONAGENS[p.i].cor }}>
               <span className="ck-ctl__id">J{p.i + 1}</span>
               <div className="ck-ctl__mov">
                 <Botao acao="esq" rotulo="Virar à esquerda" onAcao={comandoDe(p.i, 'esq')} />

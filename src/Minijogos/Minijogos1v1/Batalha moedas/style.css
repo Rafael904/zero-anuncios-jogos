@@ -1,0 +1,322 @@
+/* =====================================================================
+   BATALHA MOEDAS — estilos
+   Todas as classes começam com "bm-" para não conflitar com o resto do projeto.
+
+   NOTA: este arquivo não estava no .zip enviado (o index.js importa "./style.css"),
+   então foi criado seguindo o mesmo padrão visual do PegaMoeda. Se você já tiver o
+   style.css original deste minijogo, pode substituir este arquivo por ele.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.bm {
+  --bg: #13132b;
+  --painel: #1e1e3f;
+  --borda: #34346b;
+  --tinta: #f2f0ff;
+  --suave: #a9a7d1;
+  --ouro: #ffcf33;
+  --bom: #2fd47b;
+  --ruim: #ff5b4d;
+  --sombra: #0a0a1a;
+  --pixel: 'Press Start 2P', ui-monospace, 'Courier New', monospace;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.bm,
+.bm *,
+.bm *::before,
+.bm *::after { box-sizing: border-box; }
+
+/* ---------- Botões ---------- */
+.bm-btn {
+  padding: 14px 10px;
+  font: 12px var(--pixel);
+  color: var(--tinta);
+  background: #2c2c5a;
+  border: 3px solid var(--borda);
+  border-radius: 8px;
+  box-shadow: 0 5px 0 var(--sombra);
+  cursor: pointer;
+  transition: transform 0.06s, box-shadow 0.06s, background 0.15s;
+}
+.bm-btn:hover { background: #38386f; }
+.bm-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sombra); }
+.bm-btn--jogar { color: #06230f; background: #2fd47b; border-color: #8dffc0; }
+.bm-btn--jogar:hover { background: #4be08f; }
+.bm-btn--mini { padding: 8px 10px; font-size: 9px; box-shadow: 0 3px 0 var(--sombra); }
+.bm-btn:focus-visible,
+.bm-link:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.bm-link {
+  background: none;
+  border: 0;
+  padding: 6px;
+  color: var(--suave);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Personagens ---------- */
+.bm-avatar {
+  display: block;
+  flex: none;
+  height: 56px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.bm-avatar--vazio {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  border-radius: 10px;
+  font: 16px var(--pixel);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Tela do jogo ---------- */
+.bm-jogo {
+  --vh: 100vh;
+  --reserva: 270px; /* espaço vertical ocupado por topo, avisos e margens (o resto vira painel) */
+  --lado: min(100%, 1100px, calc((var(--vh) - var(--reserva)) * 1.414));
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+@supports (height: 100dvh) { .bm-jogo { --vh: 100dvh; } }
+
+.bm-hud { width: var(--lado); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.bm-rodada {
+  margin-left: auto;
+  font: 14px var(--pixel);
+  color: var(--ouro);
+  text-shadow: 2px 2px 0 #000;
+}
+.bm-placar { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.bm-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  column-gap: 8px;
+  padding: 5px 8px;
+  border: 2px solid var(--cor);
+  border-radius: 8px;
+  background: var(--painel);
+  min-width: 0;
+}
+.bm-card .bm-avatar { grid-row: 1 / span 3; height: 50px; }
+.bm-card .bm-avatar--vazio { width: 34px; font-size: 12px; }
+.bm-quem { font: 8px var(--pixel); color: var(--cor); }
+.bm-pontos {
+  display: inline-block;
+  font: 20px var(--pixel);
+  color: var(--ouro);
+  text-shadow: 2px 2px 0 #000;
+  animation: bm-pop 0.3s ease-out;
+}
+.bm-status { min-height: 1.2em; font-size: 11px; font-weight: 700; color: var(--suave); }
+.bm-status.bom { color: var(--bom); }
+.bm-status.ruim,
+.bm-status.queimou { color: var(--ruim); }
+
+/* ---------- Painel (cenario.png) ---------- */
+.bm-palco {
+  position: relative;
+  width: var(--lado);
+  aspect-ratio: 2000 / 1414;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--borda), 0 10px 0 4px var(--sombra);
+  background-color: #5a2f1c;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.bm-palco::after { /* sombra nas bordas, dá profundidade */
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* janela branca no centro, onde aparece moeda / pilha de moedas / bomba */
+.bm-janela {
+  position: absolute;
+  z-index: 2;
+  width: 19%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 14%;
+  transition: box-shadow 0.12s, background 0.12s;
+}
+.bm-item { width: 82%; height: 82%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.25)); }
+.bm-janela.girando .bm-item { animation: bm-gira 0.18s linear infinite; opacity: 0.9; }
+.bm-janela.aperte { box-shadow: 0 0 0 5px var(--bom), 0 0 40px 10px rgba(47, 212, 123, 0.75); background: rgba(47, 212, 123, 0.22); }
+.bm-janela.aperte .bm-item { animation: bm-pop 0.25s ease-out; }
+.bm-janela.bomba { box-shadow: 0 0 0 5px var(--ruim), 0 0 40px 10px rgba(255, 91, 77, 0.8); background: rgba(255, 91, 77, 0.25); }
+.bm-janela.resultado .bm-item { animation: bm-pop 0.25s ease-out; }
+
+/* rótulo de cada botão colorido */
+.bm-botao {
+  position: absolute;
+  z-index: 2;
+  width: 11%;
+  aspect-ratio: 1.15;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  border-radius: 14px;
+  pointer-events: none;
+  transition: transform 0.08s, box-shadow 0.12s;
+}
+.bm-botao__id { font: clamp(9px, 1.4vw, 15px) var(--pixel); color: #fff; text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6); }
+.bm-botao__tecla {
+  min-width: 1.8em;
+  padding: 2px 6px;
+  font: 700 clamp(9px, 1.2vw, 13px) ui-monospace, monospace;
+  text-align: center;
+  color: #111;
+  background: #f2f0ff;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+.bm-botao.pegou { transform: translate(-50%, -50%) scale(1.14); box-shadow: 0 0 0 4px #fff, 0 0 30px 8px var(--cor); }
+.bm-botao.queimou { background: rgba(20, 20, 30, 0.7); box-shadow: 0 0 0 3px var(--ruim); filter: grayscale(0.9); }
+
+/* áreas de toque/clique (invisíveis) */
+.bm-zona {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bm-zona--tudo { inset: 0; }
+.bm-zona--j1 { left: 50%; top: 50%; right: 0; bottom: 0; }  /* canto inferior direito */
+.bm-zona--j2 { left: 0; top: 0; right: 50%; bottom: 50%; }  /* canto superior esquerdo */
+.bm-zona--j3 { left: 0; top: 50%; right: 50%; bottom: 0; }  /* canto inferior esquerdo */
+.bm-zona--j4 { left: 50%; top: 0; right: 0; bottom: 50%; }  /* canto superior direito */
+
+/* contagem e "Já!" */
+.bm-grande {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  font: clamp(48px, 12vw, 130px) var(--pixel);
+  color: #fff;
+  text-shadow: 6px 6px 0 #000, 0 0 30px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  animation: bm-pop 0.5s ease-out;
+}
+.bm-grande--ja { color: var(--bom); }
+
+/* ---------- Avisos ---------- */
+.bm-aviso {
+  width: var(--lado);
+  min-height: 2.6em;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 6px 10px;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.35;
+  background: var(--painel);
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+}
+.bm-aviso.bom { color: var(--bom); border-color: var(--bom); }
+.bm-aviso.ruim { color: var(--ruim); border-color: var(--ruim); }
+.bm-barra { width: var(--lado); height: 10px; overflow: hidden; background: #0a0a1a; border: 2px solid var(--borda); border-radius: 99px; }
+.bm-barra > i { display: block; height: 100%; background: var(--ouro); }
+.bm-dica { width: var(--lado); margin: 0; font-size: 12px; text-align: center; color: var(--suave); }
+
+/* ---------- Fim da partida ---------- */
+.bm-fim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(8, 8, 20, 0.82);
+}
+.bm-card-grande {
+  width: min(100%, 460px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 18px;
+  text-align: center;
+  background: var(--painel);
+  border: 3px solid var(--cor);
+  border-radius: 10px;
+  box-shadow: 0 6px 0 var(--sombra);
+}
+.bm-card-grande > .bm-avatar { height: 96px; }
+.bm-titulo { margin: 0; font: 15px/1.5 var(--pixel); color: var(--ouro); text-shadow: 3px 3px 0 #000; }
+.bm-sub { margin: 0; color: var(--suave); }
+.bm-rank { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; text-align: left; }
+.bm-rank li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 2px solid var(--cor);
+  border-radius: 8px;
+  background: #181833;
+  font-size: 14px;
+}
+.bm-rank b { font: 10px var(--pixel); min-width: 2.2em; }
+.bm-rank .bm-avatar { height: 30px; }
+.bm-rank .bm-avatar--vazio { width: 24px; font-size: 11px; border-radius: 6px; }
+.bm-rank small { margin-left: auto; color: var(--suave); }
+.bm-acoes { width: 100%; display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; }
+.bm-acoes .bm-btn { font-size: 11px; }
+
+/* ---------- Animações ---------- */
+@keyframes bm-pop { from { transform: scale(1.35); } to { transform: scale(1); } }
+@keyframes bm-gira { 0% { transform: rotate(-12deg) scale(0.92); } 50% { transform: rotate(12deg) scale(1.06); } 100% { transform: rotate(-12deg) scale(0.92); } }
+
+/* ---------- Telas estreitas ---------- */
+@media (max-width: 480px) {
+  .bm-card { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 5px 4px; row-gap: 2px; }
+  .bm-card .bm-avatar { grid-row: auto; height: 34px; }
+  .bm-card .bm-avatar--vazio { width: 24px; font-size: 10px; }
+  .bm-pontos { font-size: 15px; }
+  .bm-jogo { --reserva: 330px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bm *, .bm-grande { animation-duration: 0.01ms !important; }
+}

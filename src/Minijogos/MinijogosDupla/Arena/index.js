@@ -953,7 +953,7 @@ export default function Arena2v2({ jogadores, onFim, onSair }) {
 
         <div className="arena2-pads" data-n={g.humanos}>
           {g.lutadores.filter((f) => !f.bot).map((f) => (
-            <div key={f.i} className="arena2-ctl" style={{ '--cor': PERSONAGENS[f.i].cor }}>
+            <div key={f.i} className={`arena2-ctl arena2-ctl--spawn-${f.i + 1}`} style={{ '--cor': PERSONAGENS[f.i].cor }}>
               <span className="arena2-ctl__id">J{f.i + 1}</span>
               <div className="arena2-ctl__mov">
                 <Botao acao="esq" rotulo="Esquerda" onAcao={comandoDe(f.i, 'esq')} />

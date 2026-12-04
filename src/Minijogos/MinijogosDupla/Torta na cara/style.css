@@ -294,3 +294,16 @@
 
 .tn-regras { max-width: 92%; line-height: 1.25; opacity: 0.92; }
 .tn-campo-wrap { background: #3b3d42; }
+
+/* Controles touch fixos nas quinas, correspondentes aos spawns dos jogadores. */
+@media (pointer: coarse) {
+  .tn-com-pads .tn-palco { grid-template-columns: minmax(0, 1fr); grid-template-areas: "centro"; }
+  .tn-com-pads .tn-lado { position: fixed; inset: 0; z-index: 30; display: block; width: 100%; height: 100%; pointer-events: none; }
+  .tn-pad { position: fixed; pointer-events: auto; margin: 0; }
+  .tn-pad-j1 { left: max(10px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); }
+  .tn-pad-j2 { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .tn-pad-j3 { right: max(10px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); }
+  .tn-pad-j4 { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .tn-pad-joystick { grid-column: 1; }
+  .tn-pad-acao { margin-left: 10px; }
+}

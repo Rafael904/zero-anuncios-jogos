@@ -291,3 +291,17 @@
 .fut-pergunta { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 8px; text-align: center; }
 .fut-pergunta h2, .fut-pergunta p { margin: 0; }
 .fut-pergunta-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; width: 100%; max-width: 520px; }
+
+/* Controles touch fixos nas quinas, correspondentes aos spawns dos jogadores. */
+@media (pointer: coarse) {
+  .fut-com-pads .fut-palco { grid-template-columns: minmax(0, 1fr); grid-template-areas: "centro"; }
+  .fut-com-pads .fut-lado { position: fixed; inset: 0; z-index: 30; display: block; width: 100%; height: 100%; pointer-events: none; }
+  .fut-pad { position: fixed; pointer-events: auto; margin: 0; }
+  .fut-pad-j1 { left: max(10px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); }
+  .fut-pad-j2 { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .fut-pad-j3 { right: max(10px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); }
+  .fut-pad-j4 { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  /* Com 1 humano, o botão fica ao lado do joystick na sua quina. */
+  .fut-pad-joystick { grid-column: 1; }
+  .fut-pad-chute { margin-left: 10px; }
+}

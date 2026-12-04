@@ -11,6 +11,7 @@ import Futebol from "./Futebol";
 import Arena2v2 from "./Arena";
 import Roubo from "./Roubo";
 import TortaNaCara from "./Torta na cara";
+import Bandeirinha from "./Bandeirinha";
 
 /* ============================ CATÁLOGO ============================ */
 // Para adicionar um novo minigame em dupla: crie a pasta dele (index.js + style.css), importe
@@ -47,6 +48,13 @@ export const minijogosDupla = [
     icone: "🍰",
     Componente: TortaNaCara,
   },
+  {
+    id: "bandeirinha",
+    nome: "Bandeirinha 2x2",
+    descricao: "Dois contra dois: capture a bandeira do adversário e leve para sua base.",
+    icone: "🚩",
+    Componente: Bandeirinha,
+  }
 ];
 
 /* ============================ PARTICIPANTES ============================ */

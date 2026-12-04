@@ -258,3 +258,14 @@
 
 .rb-regras { max-width: 92%; line-height: 1.25; opacity: 0.92; }
 .rb-campo-wrap { background: #3b3d42; }
+
+/* ---------- Controles na tela ---------- */
+@media (pointer: coarse) {
+  .rb-com-pads .rb-palco { grid-template-columns: minmax(0, 1fr); grid-template-areas: "centro"; }
+  .rb-com-pads .rb-lado { position: fixed; inset: 0; z-index: 30; display: block; width: 100%; height: 100%; pointer-events: none; }
+  .rb-pad { position: fixed; pointer-events: auto; margin: 0; }
+  .rb-pad-j1 { left: max(10px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); }
+  .rb-pad-j2 { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .rb-pad-j3 { right: max(10px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); }
+  .rb-pad-j4 { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
+}

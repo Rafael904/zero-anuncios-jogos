@@ -914,7 +914,7 @@ function Joystick({ onMover, rotulo }) {
 // Controles na tela de um humano: só o joystick (pegar, entregar e roubar é tudo automático).
 function Pad({ jogador, toque, parte }) {
   return (
-    <div className={`bd-pad bd-pad-${jogador.time === "A" ? "a" : "b"} bd-pad-${parte}`}>
+    <div className={`bd-pad bd-pad-j${jogador.id} bd-pad-${jogador.time === "A" ? "a" : "b"} bd-pad-${parte}`}>
       <span className="bd-pad-rotulo">J{jogador.id}</span>
       {(
         <Joystick
@@ -992,7 +992,7 @@ export default function Bandeirinha({ jogadores = [], onFim, onSair, dificuldade
   const spritesChave = participantes.map((j) => j.sprite).join("|");
   useEffect(() => {
     let ativo = true;
-    const fontes = [IMAGENS.quadra, IMAGENS.azul, IMAGENS.vermelha, ...jogoRef.current.jogadores.map((j) => j.sprite)];
+    const fontes = [IMAGENS.quadra, IMAGENS.azUL, IMAGENS.vermelha, ...jogoRef.current.jogadores.map((j) => j.sprite)];
     Promise.all(fontes.map(carregarImagem)).then(([quadra, azul, vermelha, ...sprites]) => {
       if (!ativo) return;
       assetsRef.current = {

@@ -852,7 +852,7 @@ function BotaoChute({ onEstado }) {
 // chute (direita) quando só há um humano, que é a posição natural para jogar no celular.
 function Pad({ jogador, toque, parte }) {
   return (
-    <div className={`fut-pad fut-pad-${jogador.time === "A" ? "a" : "b"} fut-pad-${parte}`}>
+    <div className={`fut-pad fut-pad-j${jogador.id} fut-pad-${jogador.time === "A" ? "a" : "b"} fut-pad-${parte}`}>
       <span className="fut-pad-rotulo">J{jogador.id}</span>
       {parte !== "chute" && (
         <Joystick

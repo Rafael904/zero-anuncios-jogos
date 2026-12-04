@@ -268,32 +268,49 @@
   .ck-volta { font-size: 9px; }
 }
 
-/* ---------- Telas de toque (celular/tablet): mostra os botões e esconde dicas de teclado ---------- */
+/* ---------- Telas de toque (celular/tablet): controles nos cantos dos spawns ---------- */
 @media (pointer: coarse) {
   .ck-jogo { --reserva: 330px; }
   .ck-hud,
   .ck-pads { width: min(100%, 720px); }
   .ck-palco { width: min(var(--lado), 100%); }
-  .ck-pads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ck-pads {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: block;
+    pointer-events: none;
+  }
+  .ck-ctl {
+    position: fixed;
+    width: clamp(150px, 38vw, 240px);
+    margin: 0;
+    pointer-events: auto;
+  }
+  .ck-ctl--spawn-1 { left: max(10px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); }
+  .ck-ctl--spawn-2 { right: max(10px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); }
+  .ck-ctl--spawn-3 { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .ck-ctl--spawn-4 { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
   .ck-teclas,
   .ck-dica { display: none; }
-  /* 1 jogador: virar à esquerda e à direita de um lado, freio e acelerador do outro, bem grandes */
-  .ck-pads[data-n='1'] { grid-template-columns: 1fr; }
   .ck-pads[data-n='1'] .ck-ctl {
+    width: min(48vw, 320px);
     flex-direction: row;
-    justify-content: space-between;
     align-items: flex-end;
-    padding: 12px 10px 8px;
     background: transparent;
     border-color: transparent;
   }
   .ck-pads[data-n='1'] .ck-ctl__id { display: none; }
+  .ck-pads[data-n='1'] .ck-ctl__mov,
+  .ck-pads[data-n='1'] .ck-ctl__acao { flex: 1; }
   .ck-pads[data-n='1'] .ck-btn { flex: none; width: 84px; height: 84px; }
-  .ck-pads[data-n='1'] .ck-btn::before { inset: 26%; }
 }
 
-/* ---------- Celular deitado: botões nas laterais, pista no meio ---------- */
-@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+/* ---------- Celular/tablet deitado: controles nas laterais, pista no meio ---------- */
+@media (pointer: coarse) and (orientation: landscape) {
   .ck { justify-content: flex-start; gap: 6px; padding: 6px 10px; }
   .ck-jogo {
     display: grid;
@@ -313,15 +330,26 @@
     width: min(calc((100vh - 120px) * 1.414), 54vw);
     width: min(calc((100dvh - 120px) * 1.414), 54vw);
   }
-  .ck-pads { display: contents; }
-  .ck-ctl { margin-top: 0; width: 100%; max-width: 190px; }
-  .ck-ctl:nth-child(1) { grid-column: 1; grid-row: 3; }
-  .ck-ctl:nth-child(2) { grid-column: 3; grid-row: 3; }
-  .ck-ctl:nth-child(3) { grid-column: 1; grid-row: 2; }
-  .ck-ctl:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .ck-pads {
+    position: static;
+    width: auto;
+    height: auto;
+    display: contents;
+  }
+  .ck-ctl {
+    position: static;
+    width: 100%;
+    max-width: 190px;
+  }
+  .ck-ctl--spawn-1 { grid-column: 1; grid-row: 2; }
+  .ck-ctl--spawn-2 { grid-column: 3; grid-row: 2; }
+  .ck-ctl--spawn-3 { grid-column: 1; grid-row: 3; }
+  .ck-ctl--spawn-4 { grid-column: 3; grid-row: 3; }
   .ck-btn { height: 40px; }
-  /* 1 jogador: virar na lateral esquerda e freio/acelerador na direita */
-  .ck-pads[data-n='1'] .ck-ctl { display: contents; }
+  .ck-pads[data-n='1'] .ck-ctl {
+    display: contents;
+    width: auto;
+  }
   .ck-pads[data-n='1'] .ck-ctl__mov { grid-column: 1; grid-row: 2 / 4; align-self: end; }
   .ck-pads[data-n='1'] .ck-ctl__acao { grid-column: 3; grid-row: 2 / 4; align-self: end; }
   .ck-pads[data-n='1'] .ck-btn { width: 76px; height: 76px; }

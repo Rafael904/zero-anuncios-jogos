@@ -556,7 +556,7 @@ function Joystick({ numero, cor, onVetor }) {
   return (
     <div
       ref={ref}
-      className="zb-pad"
+      className={`zb-pad zb-pad--spawn-${numero}`}
       style={{ '--cor': cor }}
       role="group"
       aria-label={`Direcional do jogador ${numero}`}

@@ -952,7 +952,7 @@ function BotaoAcao({ onEstado }) {
 // ação (direita) quando só há um humano, que é a posição natural para jogar no celular.
 function Pad({ jogador, toque, parte }) {
   return (
-    <div className={`tn-pad tn-pad-${jogador.time === "A" ? "a" : "b"} tn-pad-${parte}`}>
+    <div className={`tn-pad tn-pad-j${jogador.id} tn-pad-${jogador.time === "A" ? "a" : "b"} tn-pad-${parte}`}>
       <span className="tn-pad-rotulo">J{jogador.id}</span>
       {parte !== "acao" && (
         <Joystick

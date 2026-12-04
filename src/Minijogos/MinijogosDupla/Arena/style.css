@@ -314,10 +314,28 @@
   .arena2-hud,
   .arena2-pads { width: min(100%, 720px); }
   .arena2-palco { width: min(var(--lado), 100%); }
-  .arena2-pads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  /* 1 jogador: ◀ ▶ à esquerda e pular/atacar à direita, bem grandes */
-  .arena2-pads[data-n='1'] { grid-template-columns: 1fr; }
+  .arena2-pads {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: block;
+    pointer-events: none;
+  }
+  .arena2-ctl {
+    position: fixed;
+    width: clamp(150px, 38vw, 240px);
+    margin: 0;
+    pointer-events: auto;
+  }
+  .arena2-ctl--spawn-1 { left: max(10px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); }
+  .arena2-ctl--spawn-2 { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .arena2-ctl--spawn-3 { right: max(10px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); }
+  .arena2-ctl--spawn-4 { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
   .arena2-pads[data-n='1'] .arena2-ctl {
+    width: min(48vw, 320px);
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-end;
@@ -326,6 +344,8 @@
     border-color: transparent;
   }
   .arena2-pads[data-n='1'] .arena2-ctl__id { display: none; }
+  .arena2-pads[data-n='1'] .arena2-ctl__mov,
+  .arena2-pads[data-n='1'] .arena2-ctl__acao { flex: 1; }
   .arena2-pads[data-n='1'] .arena2-btn { flex: none; width: 84px; height: 84px; }
   .arena2-pads[data-n='1'] .arena2-btn::before { inset: 26%; }
 }
@@ -351,16 +371,26 @@
     width: min(calc((100vh - 120px) * 1.414), 54vw);
     width: min(calc((100dvh - 120px) * 1.414), 54vw);
   }
-  .arena2-pads { display: contents; }
-  .arena2-ctl { margin-top: 0; width: 100%; max-width: 190px; }
-  /* Equipe 1 (J1, J2) na lateral esquerda e Equipe 2 (J3, J4) na direita */
-  .arena2-ctl:nth-child(1) { grid-column: 1; grid-row: 2; }
-  .arena2-ctl:nth-child(2) { grid-column: 1; grid-row: 3; }
-  .arena2-ctl:nth-child(3) { grid-column: 3; grid-row: 2; }
-  .arena2-ctl:nth-child(4) { grid-column: 3; grid-row: 3; }
+  .arena2-pads {
+    position: static;
+    width: auto;
+    height: auto;
+    display: contents;
+  }
+  .arena2-ctl {
+    position: static;
+    width: 100%;
+    max-width: 190px;
+  }
+  .arena2-ctl--spawn-1 { grid-column: 1; grid-row: 2; }
+  .arena2-ctl--spawn-2 { grid-column: 1; grid-row: 3; }
+  .arena2-ctl--spawn-3 { grid-column: 3; grid-row: 2; }
+  .arena2-ctl--spawn-4 { grid-column: 3; grid-row: 3; }
   .arena2-btn { height: 40px; }
-  /* 1 jogador: ◀ ▶ na lateral esquerda e pular/atacar na direita */
-  .arena2-pads[data-n='1'] .arena2-ctl { display: contents; }
+  .arena2-pads[data-n='1'] .arena2-ctl {
+    display: contents;
+    width: auto;
+  }
   .arena2-pads[data-n='1'] .arena2-ctl__mov { grid-column: 1; grid-row: 2 / 4; align-self: end; }
   .arena2-pads[data-n='1'] .arena2-ctl__acao { grid-column: 3; grid-row: 2 / 4; align-self: end; }
   .arena2-pads[data-n='1'] .arena2-btn { width: 76px; height: 76px; }

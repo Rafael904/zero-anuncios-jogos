@@ -441,7 +441,7 @@ function decidirBot(jogo, p) {
   for (const q of chao) {
     const d = Math.hypot(q.x - p.x, q.y - p.y);
     if (parceiro && chao.length > 1 && parceiro.carga < MAX_CARGA) {
-      const dpar = Math.hypot(q.x - parceiro.x, q.y - parceiro.y);
+      const dpar = Math.hypot(q.x - parceiro.x, q.y - q.y);
       if (dpar < d * 0.6) continue;
     }
     if (d * ia.fator < dp) dp = d * ia.fator;
@@ -858,7 +858,7 @@ function Joystick({ onMover, rotulo }) {
 // Controles na tela de um humano: só o joystick (pegar, entregar e roubar é tudo automático).
 function Pad({ jogador, toque, parte }) {
   return (
-    <div className={`rb-pad rb-pad-${jogador.time === "A" ? "a" : "b"} rb-pad-${parte}`}>
+    <div className={`rb-pad rb-pad-j${jogador.id} rb-pad-${jogador.time === "A" ? "a" : "b"} rb-pad-${parte}`}>
       <span className="rb-pad-rotulo">J{jogador.id}</span>
       {(
         <Joystick

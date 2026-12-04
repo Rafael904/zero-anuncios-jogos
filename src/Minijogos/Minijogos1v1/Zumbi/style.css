@@ -269,23 +269,37 @@
   .zb-pontos { font-size: 15px; }
 }
 
-/* ---------- Telas de toque (celular/tablet): mostra o joystick e esconde as dicas de teclado ---------- */
+/* ---------- Telas de toque (celular/tablet): mostra os joysticks ---------- */
 @media (pointer: coarse) {
   .zb-jogo { --reserva: 330px; }
   .zb-hud,
   .zb-pads { width: min(100%, 720px); }
   .zb-palco { width: min(var(--lado), 100%); }
   .zb-pads {
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: 8px;
-    align-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: block;
+    pointer-events: none;
   }
+  .zb-pad {
+    position: fixed;
+    width: clamp(92px, 24vw, 150px);
+    pointer-events: auto;
+  }
+  /* Spawns: J1/J2 no topo; J3/J4 na base. */
+  .zb-pad--spawn-1 { left: max(10px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); }
+  .zb-pad--spawn-2 { right: max(10px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); }
+  .zb-pad--spawn-3 { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .zb-pad--spawn-4 { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
   .zb-teclas { display: none; }
 }
 
-/* ---------- Celular deitado: joysticks nas laterais, tabuleiro no meio ---------- */
-@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+/* ---------- Celular/tablet deitado: joysticks nas extremidades laterais ---------- */
+@media (pointer: coarse) and (orientation: landscape) {
   .zb { justify-content: flex-start; gap: 6px; padding: 6px 10px; }
   .zb-jogo {
     display: grid;
@@ -305,13 +319,22 @@
     width: min(calc((100vh - 120px) * 1.414), 54vw);
     width: min(calc((100dvh - 120px) * 1.414), 54vw);
   }
-  .zb-pads { display: contents; }
-  .zb-pad { width: 36vh; width: 36dvh; max-width: 100%; }
-  .zb-pad:nth-child(1) { grid-column: 1; grid-row: 3; }
-  .zb-pad:nth-child(2) { grid-column: 3; grid-row: 3; }
-  .zb-pad:nth-child(3) { grid-column: 1; grid-row: 2; }
-  .zb-pad:nth-child(4) { grid-column: 3; grid-row: 2; }
-  .zb-pads[data-n='1'] .zb-pad { grid-row: 2 / 4; align-self: end; }
+  .zb-pads {
+    position: static;
+    width: auto;
+    height: auto;
+    display: contents;
+  }
+  .zb-pad {
+    width: min(20vh, 150px);
+    width: min(20dvh, 150px);
+    max-width: 100%;
+  }
+  .zb-pad--spawn-1 { position: static; grid-column: 1; grid-row: 2; }
+  .zb-pad--spawn-2 { position: static; grid-column: 3; grid-row: 2; }
+  .zb-pad--spawn-3 { position: static; grid-column: 1; grid-row: 3; }
+  .zb-pad--spawn-4 { position: static; grid-column: 3; grid-row: 3; }
+  .zb-pads[data-n='1'] .zb-pad--spawn-1 { grid-row: 2 / 4; align-self: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

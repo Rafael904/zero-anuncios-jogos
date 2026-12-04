@@ -258,3 +258,14 @@
 
 .bd-regras { max-width: 92%; line-height: 1.25; opacity: 0.92; }
 .bd-campo-wrap { background: #3b3d42; }
+
+/* Controles touch fixos nas quinas, correspondentes aos spawns dos jogadores. */
+@media (pointer: coarse) {
+  .bd-com-pads .bd-palco { grid-template-columns: minmax(0, 1fr); grid-template-areas: "centro"; }
+  .bd-com-pads .bd-lado { position: fixed; inset: 0; z-index: 30; display: block; width: 100%; height: 100%; pointer-events: none; }
+  .bd-pad { position: fixed; pointer-events: auto; margin: 0; }
+  .bd-pad-j1 { left: max(10px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); }
+  .bd-pad-j2 { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .bd-pad-j3 { right: max(10px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); }
+  .bd-pad-j4 { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
+}

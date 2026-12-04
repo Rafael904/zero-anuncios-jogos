@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './App.css';
 import MenuMiniJogos from './Minijogos';
+import ModoAventura from './Modo aventura';
 import jogador1 from './Personagens/Jogador1.png';
 import jogador2 from './Personagens/Jogador2.png';
 import jogador3 from './Personagens/Jogador3.png';
@@ -20,6 +21,15 @@ function App() {
     );
   }
 
+  if (tela === 'aventura') {
+    return (
+      <ModoAventura
+        sprites={sprites}
+        onExit={() => setTela('inicio')}
+      />
+    );
+  }
+
   return (
     <main className="menu-screen menu-screen--home" id="menuPrincipal">
       <div className="menu-home__copy">
@@ -32,10 +42,10 @@ function App() {
             <span>Minijogos</span>
             <span className="menu-button__arrow" aria-hidden="true">↗</span>
           </button>
-          <button className="menu-button" type="button" disabled>
+          <button className="menu-button menu-button--primary" type="button" onClick={() => setTela('aventura')}>
             <span className="menu-button__index">02</span>
             <span>Modo aventura</span>
-            <span className="menu-button__soon">Em breve</span>
+            <span className="menu-button__arrow" aria-hidden="true">↗</span>
           </button>
           <button className="menu-button" type="button" disabled>
             <span className="menu-button__index">03</span>
