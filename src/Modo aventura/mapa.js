@@ -148,9 +148,6 @@ export function desvioDe(id) {
 }
 
 /** Próxima casa seguindo o sentido do anel em que a casa está. */
-export function proximaCasa(id) {
-  return NO[id].anel === 'interno' ? proxIn[id] : proxEx[id];
-}
 
 /** Ponte que sai dessa casa (ou undefined). */
 export function ponteDe(id) {
