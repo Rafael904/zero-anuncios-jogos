@@ -60,7 +60,7 @@ function App() {
         </nav>
       </div>
       <div className="menu-home__art" aria-label="Personagens do jogo">
-        <span className="menu-home__art-label">Sua equipe<br />está esperando</span>
+        <span className="menu-home__art-label">O Rafael<br />é um gênio</span>
         <div className="menu-characters">
           {sprites.map((sprite, index) => (
             <img key={sprite} src={sprite} alt={`Personagem ${index + 1}`} />

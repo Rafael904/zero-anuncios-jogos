@@ -1,70 +1,103 @@
-# Getting Started with Create React App
+# 🎮 Zero Anúncios Minigames
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-## Available Scripts
+Uma central de minijogos gratuitos e sem anúncios, desenvolvida para proporcionar diversão e competição diretamente no navegador. Jogue sozinho contra bots ou reúna seus amigos para disputar desafios individuais, partidas em dupla e aventuras em um tabuleiro.
 
-In the project directory, you can run:
+## 🕹️ Jogue agora
 
-### `npm start`
+**[Acessar Zero Anúncios Minigames](https://minijogos-ia-gratisj.vercel.app/)**
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Não é necessário instalar o jogo para acessar a versão online.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ✨ Funcionalidades
 
-### `npm test`
+- 13 minijogos distribuídos em duas categorias.
+- Multiplayer local com 1 a 4 jogadores humanos.
+- Bots que preenchem automaticamente as vagas restantes.
+- Partidas todos contra todos e em equipes de 2 contra 2.
+- Modo aventura com tabuleiro, dados, moedas, itens e troféus.
+- Quantidade de turnos configurável no modo aventura.
+- Quatro personagens e interface própria para seleção de partidas.
+- Experiência gratuita e sem publicidade.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🎯 Modos de jogo
 
-### `npm run build`
+### Minijogos solo — todos contra todos
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Quatro participantes disputam desafios individuais, com bots completando as vagas livres.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Minijogos em dupla — 2x2
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Duas equipes de dois participantes competem em desafios que exigem cooperação e estratégia.
 
-### `npm run eject`
+### 🌳 Modo aventura
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Uma experiência de jogo de tabuleiro digital que combina estratégia, sorte e habilidade em um mapa da floresta.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Escolha a quantidade de jogadores humanos e de turnos.
+2. Cada participante começa com cinco moedas.
+3. Dispute um minijogo inicial para definir a ordem de participação.
+4. Percorra o tabuleiro, participe de minijogos e administre moedas e itens.
+5. Colecione troféus ao longo da partida. Vence quem terminar com mais troféus.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🛠️ Tecnologias utilizadas
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+| Tecnologia | Finalidade |
+| --- | --- |
+| React 19 | Componentes, interface e gerenciamento de estados. |
+| JavaScript | Mecânicas, lógica das partidas e comportamento dos bots. |
+| HTML / JSX | Estrutura das interfaces. |
+| CSS3 | Estilização dos menus e elementos dos jogos. |
+| Create React App | Ambiente de desenvolvimento e build. |
+| Git e GitHub | Versionamento e armazenamento do código. |
+| Vercel | Hospedagem da aplicação. |
 
-## Learn More
+## 🚀 Executando localmente
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+# Clone o repositório
+git clone https://github.com/Rafael904/zero-anuncios-jogos.git
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# Entre na pasta do projeto
+cd zero-anuncios-jogos
 
-### Code Splitting
+## 📂 Estrutura do projeto
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```text
+zero-anuncios-jogos/
+├── public/
+├── src/
+│   ├── Minijogos/
+│   │   ├── Minijogos1v1/
+│   │   ├── MinijogosDupla/
+│   │   └── index.js
+│   ├── Modo aventura/
+│   ├── Personagens/
+│   ├── App.js
+│   └── App.css
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-### Analyzing the Bundle Size
+Os minijogos são organizados em componentes separados, facilitando a manutenção e a inclusão de novos desafios.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📈 Status do projeto
 
-### Making a Progressive Web App
+O projeto está em desenvolvimento. As telas de configurações e créditos estão previstas para versões futuras.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Sugestões e relatos de problemas podem ser enviados pela aba [Issues](https://github.com/Rafael904/zero-anuncios-jogos/issues) do repositório.
 
-### Advanced Configuration
+## 👨‍💻 Autor
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Desenvolvido por **Rafael**.
 
-### Deployment
+[GitHub — Rafael904](https://github.com/Rafael904)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+⭐ Se gostou do projeto, deixe uma estrela no repositório!

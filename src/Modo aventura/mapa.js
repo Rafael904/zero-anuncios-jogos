@@ -147,8 +147,6 @@ export function desvioDe(id) {
   return id === TRECHO_HORARIO[0] ? TRECHO_HORARIO[1] : null;
 }
 
-/** Próxima casa seguindo o sentido do anel em que a casa está. */
-
 /** Ponte que sai dessa casa (ou undefined). */
 export function ponteDe(id) {
   return PONTES.find((p) => p.de === id);
